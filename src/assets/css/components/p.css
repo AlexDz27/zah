@@ -1,0 +1,9 @@
+/* 'p' stands for 'paragraph' */
+
+.p:focus {
+  outline: solid 1px;
+  padding-left: .35em;
+  padding-right: .35em;
+  padding-top: .2em;
+  padding-bottom: .2em;
+}
