@@ -4,6 +4,7 @@ import { ref, nextTick } from 'vue'
 const ps = ref([
   '.',
 ])
+const activeP = ref(0)  // TODO: onStartup give focus to zeroeth p
 
 function onEnter(e) {
   if (!e.shiftKey) {
@@ -14,10 +15,27 @@ function onEnter(e) {
     })
   }
 }
+function onBackspace(i, e) {
+  console.log(e)
+  console.log(i)
+
+  if (e.currentTarget.textContent === '') {
+    console.log(e)
+    if (activeP.value !== 0) {
+      ps.value.splice(i, 1);
+      activeP.value -= 1
+
+      e.currentTarget.previousSibling.focus()
+    }
+  }
+}
+function onFocus(i) {
+  activeP.value = i
+}
 </script>
 
 <template>
   <main class="main cont">
-    <p v-for="(p, i) in ps" :key="i" contenteditable class="p" @keydown.enter="onEnter">{{ p }}</p>
+    <p v-for="(p, i) in ps" :key="i" contenteditable class="p" @keydown.enter="onEnter" @keydown.backspace="onBackspace(i, $event)" @focus="onFocus(i)">{{ p }}</p>
   </main>
 </template>
