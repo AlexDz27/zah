@@ -1,20 +1,23 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 
-// TODO: on regular Enter, create new paragraph and focus on it
 const ps = ref([
   '.',
 ])
 
 function onEnter(e) {
-  if (!e.shiftKey) e.preventDefault()
-
-  console.log(123)
+  if (!e.shiftKey) {
+    ps.value.push('')
+    nextTick(() => {
+      e.preventDefault()
+      e.currentTarget.nextSibling.focus()
+    })
+  }
 }
 </script>
 
 <template>
   <main class="main cont">
-    <p contenteditable class="p" @keydown.enter="onEnter">{{ ps[0] }}</p>
+    <p v-for="(p, i) in ps" :key="i" contenteditable class="p" @keydown.enter="onEnter">{{ p }}</p>
   </main>
 </template>
