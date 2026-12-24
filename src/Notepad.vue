@@ -1,10 +1,14 @@
 <script setup>
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted } from 'vue'
 
 const ps = ref([
   '.',
 ])
-const activeP = ref(0)  // TODO: onStartup give focus to zeroeth p
+const activeP = ref(0)
+
+onMounted(() => {
+  document.querySelectorAll('.p')[document.querySelectorAll('.p').length - 1].focus()
+})
 
 function onEnter(e) {
   if (!e.shiftKey) {
@@ -36,6 +40,16 @@ function onFocus(i) {
 
 <template>
   <main class="main cont">
-    <p v-for="(p, i) in ps" :key="i" contenteditable class="p" @keydown.enter="onEnter" @keydown.backspace="onBackspace(i, $event)" @focus="onFocus(i)">{{ p }}</p>
+    <p
+      v-for="(p, i) in ps"
+      :key="i"
+      contenteditable 
+      class="p"
+      @keydown.enter="onEnter"
+      @keydown.backspace="onBackspace(i, $event)"
+      @focus="onFocus(i)"
+    >
+      {{ p }}
+    </p>
   </main>
 </template>
