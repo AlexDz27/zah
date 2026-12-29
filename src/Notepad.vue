@@ -51,5 +51,7 @@ function onFocus(i) {
     >
       {{ p }}
     </p>
+
+    <button type="button" @click="console.log(12)">Save</button>
   </main>
 </template>
