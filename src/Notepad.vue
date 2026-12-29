@@ -5,6 +5,7 @@ const ps = ref([
   '.',
 ])
 const activeP = ref(0)
+const activePTxt = ref('')
 
 onMounted(() => {
   document.querySelectorAll('.p')[document.querySelectorAll('.p').length - 1].focus()
@@ -36,6 +37,11 @@ function onBackspace(i, e) {
 function onFocus(i) {
   activeP.value = i
 }
+// TODO: 1. activeP t; 2. activeP via idx)
+function onInput(e) {
+  activePTxt.value = e.currentTarget.textContent
+  console.log(e.currentTarget.textContent)
+}
 </script>
 
 <template>
@@ -45,6 +51,7 @@ function onFocus(i) {
       :key="i"
       contenteditable 
       class="p"
+      @keyup="onInput"
       @keydown.enter="onEnter"
       @keydown.backspace="onBackspace(i, $event)"
       @focus="onFocus(i)"
