@@ -4,7 +4,7 @@ import { ref, nextTick, onMounted } from 'vue'
 const ps = ref([
   '.',
 ])
-const activeP = ref(0)
+const activePIdx = ref(0)
 const activePTxt = ref('')
 
 onMounted(() => {
@@ -35,12 +35,15 @@ function onBackspace(i, e) {
   }
 }
 function onFocus(i) {
-  activeP.value = i
+  activePIdx.value = i
 }
 // TODO: 1. activeP t; 2. activeP via idx)
 function onInput(e) {
-  activePTxt.value = e.currentTarget.textContent
-  console.log(e.currentTarget.textContent)
+  // activePTxt.value = e.currentTarget.textContent
+  // console.log(e.currentTarget.textContent)
+
+  ps.value[activePIdx.value] = e.currentTarget.textContent
+  console.log(ps.value)
 }
 </script>
 
