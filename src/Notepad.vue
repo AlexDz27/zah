@@ -5,7 +5,6 @@ const ps = ref([
   '.',
 ])
 const activePIdx = ref(0)
-const activePTxt = ref('')
 
 onMounted(() => {
   document.querySelectorAll('.p')[document.querySelectorAll('.p').length - 1].focus()
@@ -54,8 +53,6 @@ function onInput(e) {
       @keydown.enter="onEnter"
       @keydown.backspace="onBackspace(i, $event)"
       @focus="onFocus(i)"
-    >
-      {{ p }}
-    </p>
+    ></p>
   </main>
 </template>
