@@ -37,12 +37,8 @@ function onBackspace(i, e) {
 function onFocus(i) {
   activePIdx.value = i
 }
-// TODO: 1. activeP t; 2. activeP via idx)
 function onInput(e) {
-  // activePTxt.value = e.currentTarget.textContent
-  // console.log(e.currentTarget.textContent)
-
-  ps.value[activePIdx.value] = e.currentTarget.textContent
+  ps.value[activePIdx.value] = e.target.textContent
   console.log(ps.value)
 }
 </script>
@@ -54,7 +50,7 @@ function onInput(e) {
       :key="i"
       contenteditable 
       class="p"
-      @keyup="onInput"
+      @input="onInput"
       @keydown.enter="onEnter"
       @keydown.backspace="onBackspace(i, $event)"
       @focus="onFocus(i)"
